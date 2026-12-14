@@ -1,0 +1,2474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#090a0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Projeto X" />
+  <title>Projeto X — Ordem Paranormal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090a0f'/%3E%3Ccircle cx='50' cy='50' r='34' fill='none' stroke='%23e11d48' stroke-width='4'/%3E%3Cpolygon points='50,20 76,68 24,68' fill='none' stroke='%23f8fafc' stroke-width='3'/%3E%3Ccircle cx='50' cy='52' r='8' fill='%23e11d48'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --surface: #11131c;
+      --surface-2: #181b28;
+      --surface-3: #202436;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+      --accent: #e11d48;
+      --accent-2: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.16);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --info: #38bdf8;
+      --radius: 14px;
+      --nav-h: 66px;
+    }
+
+    body.elem-sangue {
+      --accent: #e11d48;
+      --accent-2: #9f1239;
+      --accent-soft: rgba(225, 29, 72, 0.18);
+    }
+
+    body.elem-morte {
+      --accent: #a855f7;
+      --accent-2: #6b21a8;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+    }
+
+    body.elem-conhecimento {
+      --accent: #eab308;
+      --accent-2: #a16207;
+      --accent-soft: rgba(234, 179, 8, 0.18);
+    }
+
+    body.elem-energia {
+      --accent: #06b6d4;
+      --accent-2: #0e7490;
+      --accent-soft: rgba(6, 182, 212, 0.18);
+    }
+
+    body.elem-medo {
+      --accent: #e2e8f0;
+      --accent-2: #94a3b8;
+      --accent-soft: rgba(226, 232, 240, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.04), transparent 55%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    button.ghost {
+      background: transparent;
+      border-color: var(--border);
+    }
+
+    button.active-pill {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* TELA INICIAL: LIMIAR DA MEMBRANA */
+    #limiarScreen {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+      text-align: center;
+      position: relative;
+    }
+
+    .sigil-wrap {
+      width: 126px;
+      height: 126px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, var(--accent-soft), transparent 72%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 18px;
+      animation: pulseSigil 3.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseSigil {
+      0%, 100% { box-shadow: 0 0 18px var(--accent-soft); transform: scale(1); }
+      50% { box-shadow: 0 0 36px var(--accent-soft); transform: scale(1.03); }
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .limiar-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      margin: 4px 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .limiar-sub {
+      max-width: 440px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      margin: 0 0 22px;
+    }
+
+    .limiar-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .quiz-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: left;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding: 11px 13px;
+      background: var(--surface-2);
+      border-radius: 10px;
+      line-height: 1.35;
+    }
+
+    /* SHELL PRINCIPAL */
+    #appShell {
+      padding-bottom: calc(var(--nav-h) + 22px);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 10, 15, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-elem {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gm-toggle.is-gm {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--warn);
+      color: #fde68a;
+    }
+
+    .main-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-5 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* BARRAS VITAIS FIXAS NO TOPO DA FICHA */
+    .vitals-sticky {
+      position: sticky;
+      top: 53px;
+      z-index: 20;
+      background: rgba(17, 19, 28, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .vital-row {
+      margin-bottom: 9px;
+    }
+
+    .vital-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .vital-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      height: 9px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      transition: width 0.2s ease;
+      border-radius: 999px;
+    }
+
+    .step-controls {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .step-btn {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 8px;
+    }
+
+    /* SUB-ABAS INTERNAS DA FICHA (SEM ROLAGEM INFINITA) */
+    .subtabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .subtab-btn {
+      padding: 9px 6px;
+      font-size: 0.8rem;
+      text-align: center;
+      border-radius: 10px;
+      background: var(--surface);
+    }
+
+    .subtab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    /* ATRIBUTOS */
+    .attr-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+    }
+
+    .attr-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .attr-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 3px 0;
+    }
+
+    /* PERÍCIAS */
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 10px;
+      margin-bottom: 7px;
+    }
+
+    .skill-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .skill-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .skill-select {
+      width: auto;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+    }
+
+    .skill-bonus-input {
+      width: 54px;
+      padding: 6px 6px;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    /* INVENTÁRIO & RITUAIS */
+    .list-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      margin-bottom: 8px;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--surface-3);
+      color: var(--muted);
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+
+    /* INSANIDADE */
+    .insanity-alert {
+      border: 1px solid #f43f5e;
+      background: rgba(225, 29, 72, 0.14);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    /* MAPA TÁTICO */
+    .map-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: #0c0e16;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+      touch-action: none;
+      user-select: none;
+    }
+
+    .map-stage.expanded {
+      height: 460px;
+    }
+
+    .map-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .map-grid-overlay {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
+      background-size: 24px 24px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .token {
+      position: absolute;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.78rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+      cursor: grab;
+      z-index: 5;
+      transform: translate(-50%, -50%);
+    }
+
+    .token:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.08);
+      z-index: 10;
+    }
+
+    .token-hp-bar {
+      width: 32px;
+      height: 4px;
+      background: rgba(0, 0, 0, 0.65);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .token-hp-fill {
+      height: 100%;
+      background: var(--ok);
+    }
+
+    .token-label {
+      position: absolute;
+      top: 48px;
+      background: rgba(9, 10, 15, 0.88);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    /* FEED DE ROLAGENS */
+    .feed-box {
+      max-height: 230px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .feed-entry {
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.83rem;
+    }
+
+    /* BOTÃO FLUTUANTE E MODAL DE ÁUDIO */
+    .fab-audio {
+      position: fixed;
+      left: 14px;
+      bottom: calc(var(--nav-h) + 14px);
+      z-index: 35;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 620px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    /* BOTTOM NAV */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: var(--nav-h);
+      background: rgba(11, 13, 20, 0.96);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      z-index: 40;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      background: linear-gradient(to top, var(--accent-soft), transparent);
+    }
+
+    .nav-icon {
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="elem-sangue">
+
+  <!-- TELA INICIAL: LIMIAR DA MEMBRANA -->
+  <section id="limiarScreen">
+    <div class="badge-tag">Protocolo Confidencial • Ordem Paranormal</div>
+    <div class="sigil-wrap" aria-hidden="true">
+      <svg width="86" height="86" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.65" />
+        <polygon points="50,14 82,70 18,70" fill="none" stroke="var(--accent)" stroke-width="3" />
+        <polygon points="50,86 82,30 18,30" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5" />
+        <circle cx="50" cy="50" r="9" fill="var(--accent)" />
+      </svg>
+    </div>
+
+    <div id="limiarIntro">
+      <h1 class="limiar-title">PROJETO X</h1>
+      <p class="limiar-sub">
+        A Membrana oscila entre a Realidade e o Outro Lado. Transcenda para calibrar sua sintonia elemental ou entre direto no terminal da mesa.
+      </p>
+      <div class="limiar-actions">
+        <button id="btnTranscender" class="primary" type="button">✦ Transcender (Teste de Sintonia)</button>
+        <button id="btnEntrarDireto" type="button">Entrar no Terminal Direto</button>
+      </div>
+    </div>
+
+    <div id="quizContainer" class="quiz-box hidden"></div>
+  </section>
+
+  <!-- APLICAÇÃO PRINCIPAL -->
+  <div id="appShell" class="hidden">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="brand-dot"></span>
+        <span class="brand-name">PROJETO X</span>
+        <span id="headerElemBadge" class="brand-elem">Sangue</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btnGmMode" class="gm-toggle" type="button">🎭 Mestre</button>
+        <button id="btnOpenBackup" class="ghost" type="button">💾</button>
+      </div>
+    </header>
+
+    <main class="main-container">
+      <!-- ESCUDO DO MESTRE -->
+      <section id="gmShieldCard" class="card hidden" style="border-color: rgba(245, 158, 11, 0.45);">
+        <div class="card-header">
+          <h2 class="card-title">🎭 Escudo do Mestre — Cofre Privado</h2>
+          <span class="muted">Apenas nesta mesa</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <div>
+            <label class="muted">Turno / Rodada Atual</label>
+            <div class="row" style="margin-top: 4px;">
+              <button type="button" class="step-btn" onclick="changeRound(-1)">-1</button>
+              <strong id="gmRoundVal">Rodada 1</strong>
+              <button type="button" class="step-btn" onclick="changeRound(1)">+1</button>
+            </div>
+          </div>
+          <div>
+            <label class="muted">Estado da Membrana</label>
+            <select id="gmMembraneSelect" style="margin-top: 4px;" onchange="saveState()">
+              <option value="Estável">Estável</option>
+              <option value="Arruinada">Arruinada</option>
+              <option value="Rompida">Rompida</option>
+            </select>
+          </div>
+        </div>
+        <label class="muted">Anotações Secretas, Enigmas & Ganchos</label>
+        <textarea id="gmNotesInput" placeholder="Ex.: Nelo já abriu o Caixão; pista do laboratório no subsolo..." oninput="saveState()"></textarea>
+      </section>
+
+      <!-- ABA 1: AGENTE (BARRAS FIXAS + 4 SUB-ABAS MODULARES) -->
+      <section id="tab-agente" class="app-tab">
+        <div class="card">
+          <div class="card-header">
+            <div style="flex: 1; min-width: 180px;">
+              <label class="muted">Agente / Ficha Ativa</label>
+              <select id="agentSelect" onchange="selectAgent(this.value)"></select>
+            </div>
+            <div class="row" style="margin-top: 14px;">
+              <button type="button" class="primary" onclick="createNewAgent()">+ Novo</button>
+              <button type="button" class="ghost" onclick="deleteCurrentAgent()"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARRAS VITAIS FIXAS -->
+        <div class="vitals-sticky">
+          <div class="vital-row">
+            <div class="vital-top">
+              <span>❤️ PV (Vida)</span>
+              <span id="pvText">24 / 24</span>
+            </div>
+            <div class="bar-track"><div id="pvBar" class="bar-fill" style="background: #ef4444; width: 100%;"></div></div>
+            <div class="step-controls">
+              <button type="button" class="step-btn" onclick="modVital('pv', -5)">-5</button>
+              <button type="button" class="step-btn" onclick="modVital('pv', -1)">-1</button>
+              <button type="button" class="step-btn" onclick="modVital('pv', 1)">+1</button>
+              <button type="button" class="step-btn" onclick="modVital('pv', 5)">+5</button>
+              <button type="button" class="step-btn" onclick="modVital('pv', 999, true)">Cheio</button>
+            </div>
+          </div>
+
+          <div class="vital-row">
+            <div class="vital-top">
+              <span>⚡ PE (Esforço)</span>
+              <span id="peText">20 / 20</span>
+            </div>
+            <div class="bar-track"><div id="peBar" class="bar-fill" style="background: #38bdf8; width: 100%;"></div></div>
+            <div class="step-controls">
+              <button type="button" class="step-btn" onclick="modVital('pe', -5)">-5</button>
+              <button type="button" class="step-btn" onclick="modVital('pe', -1)">-1</button>
+              <button type="button" class="step-btn" onclick="modVital('pe', 1)">+1</button>
+              <button type="button" class="step-btn" onclick="modVital('pe', 5)">+5</button>
+              <button type="button" class="step-btn" onclick="modVital('pe', 999, true)">Cheio</button>
+            </div>
+          </div>
+
+          <div class="vital-row">
+            <div class="vital-top">
+              <span>🧠 SAN (Sanidade)</span>
+              <span id="sanText">20 / 20</span>
+            </div>
+            <div class="bar-track"><div id="sanBar" class="bar-fill" style="background: #a855f7; width: 100%;"></div></div>
+            <div class="step-controls">
+              <button type="button" class="step-btn" onclick="modVital('san', -5)">-5</button>
+              <button type="button" class="step-btn" onclick="modVital('san', -1)">-1</button>
+              <button type="button" class="step-btn" onclick="modVital('san', 1)">+1</button>
+              <button type="button" class="step-btn" onclick="modVital('san', 5)">+5</button>
+              <button type="button" class="step-btn" style="border-color: #f43f5e; color: #fda4af;" onclick="toggleInsanityModal(true)">🌀 Enlouquecer</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-top: 8px; text-align: center;">
+            <div class="attr-card" style="padding: 6px;">
+              <div class="attr-label">Defesa</div>
+              <strong id="defVal">12</strong>
+            </div>
+            <div class="attr-card" style="padding: 6px;">
+              <div class="attr-label">Esquiva</div>
+              <strong id="esqVal">14</strong>
+            </div>
+            <div class="attr-card" style="padding: 6px;">
+              <div class="attr-label">Bloqueio</div>
+              <strong id="bloqVal">5</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAINEL ENLOUQUECENDO (QUANDO SAN = 0 OU ATIVADO) -->
+        <div id="insanityPanel" class="insanity-alert hidden">
+          <div class="card-header" style="margin-bottom: 6px;">
+            <strong style="color: #fda4af;">⚠️ ESTADO: ENLOUQUECENDO</strong>
+            <button type="button" class="step-btn" onclick="recoverFromInsanity()">Recuperar SAN</button>
+          </div>
+          <p class="muted" style="margin: 0 0 8px;">
+            Restam <strong id="rescueTurnsVal" style="color: #fff;">3</strong> turnos para aliados resgatarem o agente (Diplomacia DT 20).
+          </p>
+          <div class="row">
+            <button type="button" class="step-btn" onclick="changeRescueTurns(-1)">-1 Turno</button>
+            <button type="button" class="step-btn" onclick="changeRescueTurns(1)">+1 Turno</button>
+            <button type="button" class="primary step-btn" onclick="rollInsanityTable()">🎲 Rolar Efeito 1d20</button>
+          </div>
+          <div id="insanityResultBox" class="feed-entry" style="margin-top: 8px;"></div>
+        </div>
+
+        <!-- SUB-ABAS DA FICHA -->
+        <div class="subtabs">
+          <button type="button" id="subtab-build" class="subtab-btn active" onclick="switchSubtab('build')">🧬 Build</button>
+          <button type="button" id="subtab-pericias" class="subtab-btn" onclick="switchSubtab('pericias')">🎯 Perícias</button>
+          <button type="button" id="subtab-combate" class="subtab-btn" onclick="switchSubtab('combate')">⚔️ Combate</button>
+          <button type="button" id="subtab-rituais" class="subtab-btn" onclick="switchSubtab('rituais')">🔮 Rituais</button>
+        </div>
+
+        <!-- SUB-ABA 1: BUILD -->
+        <div id="subpanel-build" class="subpanel card">
+          <h3 class="card-title" style="margin-bottom: 10px;">Identidade & Atributos</h3>
+          <div class="grid-2" style="margin-bottom: 8px;">
+            <div>
+              <label class="muted">Nome do Agente</label>
+              <input id="agName" oninput="updateAgentField('name', this.value)" />
+            </div>
+            <div>
+              <label class="muted">Classe</label>
+              <select id="agClass" onchange="updateAgentField('classe', this.value)">
+                <option value="Combatente">Combatente</option>
+                <option value="Especialista">Especialista</option>
+                <option value="Ocultista">Ocultista</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 10px;">
+            <div>
+              <label class="muted">NEX (%)</label>
+              <input id="agNex" type="number" min="5" max="99" step="5" onchange="updateAgentField('nex', Number(this.value) || 5)" />
+            </div>
+            <div>
+              <label class="muted">Origem</label>
+              <input id="agOrigin" oninput="updateAgentField('origem', this.value)" />
+            </div>
+            <div>
+              <label class="muted">Trilha</label>
+              <input id="agPath" oninput="updateAgentField('trilha', this.value)" />
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom: 12px;">
+            <div>
+              <label class="muted">PV Máximo / PE Máximo / SAN Máxima</label>
+              <div class="row" style="margin-top: 4px;">
+                <input id="agMaxPv" type="number" min="1" style="width: 31%;" onchange="updateMaxVital('pv', this.value)" title="PV Máx" />
+                <input id="agMaxPe" type="number" min="0" style="width: 31%;" onchange="updateMaxVital('pe', this.value)" title="PE Máx" />
+                <input id="agMaxSan" type="number" min="0" style="width: 31%;" onchange="updateMaxVital('san', this.value)" title="SAN Máx" />
+              </div>
+            </div>
+            <div>
+              <label class="muted">Elemento de Afinidade</label>
+              <select id="agAffinity" onchange="applyTheme(this.value); updateAgentField('afinidade', this.value)">
+                <option value="sangue">Sangue</option>
+                <option value="morte">Morte</option>
+                <option value="conhecimento">Conhecimento</option>
+                <option value="energia">Energia</option>
+                <option value="medo">Medo</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="muted" style="margin-bottom: 6px;">Toque no valor para ajustar ou em 🎲 para rolar atributo</div>
+          <div id="attrsGrid" class="grid-5" style="margin-bottom: 12px;"></div>
+
+          <label class="muted">Poderes, Habilidades & Notas da Build</label>
+          <textarea id="agPowers" oninput="updateAgentField('poderes', this.value)"></textarea>
+        </div>
+
+        <!-- SUB-ABA 2: PERÍCIAS -->
+        <div id="subpanel-pericias" class="subpanel card hidden">
+          <div class="card-header">
+            <h3 class="card-title">Perícias do Agente</h3>
+            <span class="muted">0 = Pior de 2d20</span>
+          </div>
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <input id="skillSearch" placeholder="Buscar perícia..." oninput="renderSkills()" />
+            <select id="skillFilter" onchange="renderSkills()">
+              <option value="all">Todas as perícias</option>
+              <option value="trained">Apenas treinadas</option>
+            </select>
+          </div>
+          <div id="skillsList"></div>
+        </div>
+
+        <!-- SUB-ABA 3: COMBATE & INVENTÁRIO -->
+        <div id="subpanel-combate" class="subpanel card hidden">
+          <div class="card-header">
+            <h3 class="card-title">Combate & Inventário</h3>
+            <span id="loadCounter" class="pill">Carga: 0 / 5</span>
+          </div>
+
+          <div class="list-card">
+            <strong style="display: block; margin-bottom: 6px;">➕ Adicionar Item / Arma / Item Amaldiçoado</strong>
+            <div class="grid-2" style="margin-bottom: 6px;">
+              <input id="itemNameInput" placeholder="Nome (ex.: Katana, Bandoleira)" />
+              <select id="itemTypeInput">
+                <option value="arma">Arma</option>
+                <option value="amaldicoado">Item Amaldiçoado</option>
+                <option value="geral">Item Geral</option>
+              </select>
+            </div>
+            <div class="grid-3" style="margin-bottom: 6px;">
+              <input id="itemSpaceInput" type="number" step="0.5" min="0" value="1" placeholder="Espaço" />
+              <input id="itemDmgInput" placeholder="Dano (ex.: 1d10)" />
+              <input id="itemCritInput" placeholder="Crítico (ex.: 19/2x)" />
+            </div>
+            <button type="button" class="primary" style="width: 100%;" onclick="addInventoryItem()">Adicionar ao Inventário</button>
+          </div>
+
+          <div id="inventoryList"></div>
+        </div>
+
+        <!-- SUB-ABA 4: RITUAIS DO AGENTE -->
+        <div id="subpanel-rituais" class="subpanel card hidden">
+          <div class="card-header">
+            <h3 class="card-title">Rituais Conjuráveis</h3>
+            <span class="muted">Desconta PE na hora</span>
+          </div>
+          <div id="agentRitualsList"></div>
+        </div>
+      </section>
+
+      <!-- ABA 2: MAPAS TÁTICOS -->
+      <section id="tab-mapas" class="app-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🗺️ Mapa Tático (1 quadrado = 1,5m)</h2>
+            <div class="row">
+              <button type="button" class="step-btn" onclick="toggleMapSize()">📐 Expandir</button>
+              <button type="button" class="step-btn" onclick="clearMapBg()">Limpar Img</button>
+            </div>
+          </div>
+
+          <div class="row" style="margin-bottom: 8px;">
+            <input type="file" id="mapFileInput" accept="image/*" style="flex: 1; padding: 6px;" onchange="handleMapUpload(this)" />
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 10px;">
+            <input id="tokenNameInput" placeholder="Nome do Token" />
+            <select id="tokenElemInput">
+              <option value="sangue">Sangue</option>
+              <option value="morte">Morte</option>
+              <option value="conhecimento">Conhecimento</option>
+              <option value="energia">Energia</option>
+              <option value="medo">Medo</option>
+            </select>
+            <button type="button" class="primary" onclick="addMapToken()">+ Token</button>
+          </div>
+
+          <div id="mapStage" class="map-stage">
+            <img id="mapBgImg" class="map-bg-img hidden" alt="Mapa da cena" />
+            <div class="map-grid-overlay"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ABA 3: CAMPANHA & DADOS -->
+      <section id="tab-campanha" class="app-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🎲 Rolador de Dados & Feed</h2>
+            <span id="roomCodeBadge" class="pill">#OP-7742</span>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 8px;">
+            <div>
+              <label class="muted">Quantidade</label>
+              <input id="diceQty" type="number" min="1" max="30" value="1" />
+            </div>
+            <div>
+              <label class="muted">Dado</label>
+              <select id="diceSides">
+                <option value="4">d4</option>
+                <option value="6">d6</option>
+                <option value="8">d8</option>
+                <option value="10">d10</option>
+                <option value="12">d12</option>
+                <option value="20" selected>d20</option>
+                <option value="100">d100</option>
+              </select>
+            </div>
+            <div>
+              <label class="muted">Bônus</label>
+              <input id="diceMod" type="number" value="0" />
+            </div>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 10px;">
+            <button type="button" id="modeSumBtn" class="active-pill" onclick="setDiceMode('sum')">Soma</button>
+            <button type="button" id="modeBestBtn" onclick="setDiceMode('best')">Melhor</button>
+            <button type="button" id="modeWorstBtn" onclick="setDiceMode('worst')">Pior</button>
+          </div>
+
+          <button type="button" class="primary" style="width: 100%; margin-bottom: 12px;" onclick="rollCustomDice()">🎲 Rolar Dados</button>
+
+          <div id="rollFeed" class="feed-box"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title" style="margin-bottom: 8px;">📜 Missões & Diário da Campanha</h3>
+          <div class="row" style="margin-bottom: 8px;">
+            <input id="questInput" placeholder="Nova pista ou objetivo..." style="flex: 1;" />
+            <button type="button" class="primary" onclick="addQuest()">+ Adicionar</button>
+          </div>
+          <div id="questsList"></div>
+        </div>
+      </section>
+
+      <!-- ABA 4: AMEAÇAS & BESTIÁRIO -->
+      <section id="tab-ameacas" class="app-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">👁️ Bestiário, Relíquias & NPCs</h2>
+            <select id="threatFilter" style="width: auto;" onchange="renderThreats()">
+              <option value="all">Todos</option>
+              <option value="reliquia">Relíquias</option>
+              <option value="criatura">Criaturas</option>
+              <option value="npc">NPCs</option>
+            </select>
+          </div>
+          <div id="threatsList"></div>
+        </div>
+      </section>
+
+      <!-- ABA 5: GRIMÓRIO -->
+      <section id="tab-grimorio" class="app-tab hidden">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📖 Grimório (1º ao 4º Círculo)</h2>
+            <select id="ritualCircleFilter" style="width: auto;" onchange="renderGrimoire()">
+              <option value="all">Todos Círculos</option>
+              <option value="1">1º Círculo</option>
+              <option value="2">2º Círculo</option>
+              <option value="3">3º Círculo</option>
+              <option value="4">4º Círculo</option>
+            </select>
+          </div>
+          <input id="ritualSearchInput" placeholder="Buscar ritual (ex.: Convocar o Algoz, Hemofagia)..." style="margin-bottom: 10px;" oninput="renderGrimoire()" />
+          <div id="grimoireList"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTÃO FLUTUANTE DE ÁUDIO -->
+    <button type="button" class="fab-audio" title="Central Sonora" onclick="openAudioModal()">🎵</button>
+
+    <!-- NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav">
+      <button type="button" class="nav-btn active" data-tab="agente" onclick="switchTab('agente')">
+        <span class="nav-icon">🧬</span>
+        <span>Agente</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="mapas" onclick="switchTab('mapas')">
+        <span class="nav-icon">🗺️</span>
+        <span>Mapas</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="campanha" onclick="switchTab('campanha')">
+        <span class="nav-icon">🎲</span>
+        <span>Campanha</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="ameacas" onclick="switchTab('ameacas')">
+        <span class="nav-icon">👁️</span>
+        <span>Ameaças</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="grimorio" onclick="switchTab('grimorio')">
+        <span class="nav-icon">📖</span>
+        <span>Grimório</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL CENTRAL SONORA (SPOTIFY + MP3 LOCAL + AMBIENTE OFFLINE) -->
+  <div id="audioModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAudioModal()">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">🎵 Central Sonora — Projeto X</h3>
+        <button type="button" class="step-btn" onclick="closeAudioModal()">✕</button>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 12px;">
+        <button type="button" id="audTabSpotify" class="active-pill" onclick="switchAudioTab('spotify')">🟢 Spotify</button>
+        <button type="button" id="audTabMp3" onclick="switchAudioTab('mp3')">🎧 MP3 Local</button>
+        <button type="button" id="audTabAmbient" onclick="switchAudioTab('ambient')">🕯️ Ambiente</button>
+      </div>
+
+      <!-- ABA SPOTIFY -->
+      <div id="audioPanelSpotify">
+        <div class="row" style="margin-bottom: 8px;">
+          <input id="spotifyNameInput" placeholder="Nome da trilha (ex.: Combate, Investigação)" style="flex: 1;" />
+          <input id="spotifyUrlInput" placeholder="Cole link público do Spotify..." style="flex: 1.4;" />
+        </div>
+        <button type="button" class="primary" style="width: 100%; margin-bottom: 10px;" onclick="saveSpotifyTrack()">Salvar Trilha do Spotify</button>
+
+        <div id="spotifyTracksList" style="margin-bottom: 10px;"></div>
+
+        <div id="spotifyEmbedWrap" class="hidden" style="border-radius: 12px; overflow: hidden; border: 1px solid var(--border);">
+          <iframe id="spotifyIframe" width="100%" height="152" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- ABA MP3 LOCAL -->
+      <div id="audioPanelMp3" class="hidden">
+        <input type="file" id="mp3FileInput" accept="audio/*" style="margin-bottom: 10px;" onchange="handleMp3Select(this)" />
+        <div id="mp3Title" class="muted" style="margin-bottom: 6px;">Nenhuma faixa carregada</div>
+        <input type="range" id="mp3Seek" min="0" max="100" value="0" step="0.1" oninput="seekMp3(this.value)" />
+        <div class="row" style="justify-content: space-between; margin: 6px 0 10px;">
+          <span id="mp3CurTime" class="muted">00:00</span>
+          <span id="mp3DurTime" class="muted">00:00</span>
+        </div>
+        <div class="row" style="margin-bottom: 10px;">
+          <button type="button" class="step-btn" onclick="nudgeMp3(-10)">-10s</button>
+          <button type="button" class="primary step-btn" onclick="togglePlayMp3()">▶ / ⏸</button>
+          <button type="button" class="step-btn" onclick="nudgeMp3(10)">+10s</button>
+          <button type="button" id="mp3LoopBtn" class="step-btn" onclick="toggleMp3Loop()">🔁 Loop: Off</button>
+        </div>
+        <label class="muted">Volume MP3</label>
+        <input type="range" min="0" max="1" step="0.05" value="0.8" oninput="setMp3Volume(this.value)" />
+      </div>
+
+      </div>
+
+      <!-- ABA AMBIENTE OFFLINE -->
+      <div id="audioPanelAmbient" class="hidden">
+        <p class="muted" style="margin-top: 0;">Gerador sonoro local (sem internet) para criar clima nas cenas.</p>
+        <div class="grid-2" style="margin-bottom: 10px;">
+          <button type="button" id="amb-drone" onclick="toggleAmbient('drone')">🌑 Tensão Sombria</button>
+          <button type="button" id="amb-rain" onclick="toggleAmbient('rain')">🌧️ Chuva da Membrana</button>
+          <button type="button" id="amb-pulse" onclick="toggleAmbient('pulse')">💓 Batimento Cardíaco</button>
+          <button type="button" id="amb-static" onclick="toggleAmbient('static')">📡 Estática Paranormal</button>
+        </div>
+        <label class="muted">Volume Ambiente</label>
+        <input type="range" min="0" max="0.5" step="0.02" value="0.14" oninput="setAmbientVolume(this.value)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BACKUP / CÓDIGO -->
+  <div id="backupModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeBackupModal()">
+    <div class="modal-card">
+      <div class="card-header">
+        <h3 class="card-title">💾 Backup & Código do Projeto X</h3>
+        <button type="button" class="step-btn" onclick="closeBackupModal()">✕</button>
+      </div>
+      <p class="muted">Copie este código para salvar suas fichas, mapas e notas, ou cole um código salvo para restaurar.</p>
+      <textarea id="backupTextarea" style="min-height: 130px; margin-bottom: 10px;"></textarea>
+      <div class="row">
+        <button type="button" class="primary" onclick="copyBackupCode()">Copiar Código</button>
+        <button type="button" onclick="importBackupCode()">Restaurar Código</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "projeto_x_ordem_primordial_v1";
+
+    const SKILLS_LIST = [
+      { name: "Acrobacia", attr: "agi" },
+      { name: "Adestramento", attr: "pre" },
+      { name: "Artes", attr: "pre" },
+      { name: "Atletismo", attr: "for" },
+      { name: "Atualidades", attr: "int" },
+      { name: "Ciências", attr: "int" },
+      { name: "Crime", attr: "agi" },
+      { name: "Diplomacia", attr: "pre" },
+      { name: "Enganação", attr: "pre" },
+      { name: "Fortitude", attr: "vig" },
+      { name: "Furtividade", attr: "agi" },
+      { name: "Iniciativa", attr: "agi" },
+      { name: "Intimidação", attr: "pre" },
+      { name: "Intuição", attr: "pre" },
+      { name: "Investigação", attr: "int" },
+      { name: "Luta", attr: "for" },
+      { name: "Medicina", attr: "int" },
+      { name: "Ocultismo", attr: "int" },
+      { name: "Percepção", attr: "pre" },
+      { name: "Pilotagem", attr: "agi" },
+      { name: "Pontaria", attr: "agi" },
+      { name: "Profissão", attr: "int" },
+      { name: "Reflexos", attr: "agi" },
+      { name: "Religião", attr: "pre" },
+      { name: "Sobrevivência", attr: "int" },
+      { name: "Tática", attr: "int" },
+      { name: "Tecnologia", attr: "int" },
+      { name: "Vontade", attr: "pre" }
+    ];
+
+    const RITUALS_DB = [
+      { id: "hemofagia", name: "Hemofagia", elem: "sangue", circle: 1, pe: 1, exec: "Padrão", reach: "Curto", dur: "Instantânea", res: "Fortitude reduz à metade", normal: "Causa 2d6+2 de dano de Sangue e recupera PV igual à metade do dano.", discente: "+2 PE: Dano sobe para 4d6+4.", verdadeiro: "+5 PE: Dano sobe para 6d6+6 e drena 2d6 PV extra." },
+      { id: "armadura-sangue", name: "Armadura de Sangue", elem: "sangue", circle: 1, pe: 1, exec: "Padrão", reach: "Pessoal", dur: "Cena", res: "—", normal: "Recebe +5 na Defesa contra ataques físicos.", discente: "+2 PE: Defesa passa para +10.", verdadeiro: "+5 PE: Defesa passa para +15 e resistência a corte/impacto/perfuração 5." },
+      { id: "odio-incontrolavel", name: "Ódio Incontrolável", elem: "sangue", circle: 2, pe: 3, exec: "Padrão", reach: "Toque", dur: "Cena", res: "—", normal: "Alvo recebe +2 em testes de ataque e dano corpo a corpo, mas não pode usar ações que exijam calma.", discente: "+3 PE: Bônus sobe para +5.", verdadeiro: "+7 PE: Ataques corpo a corpo ganham +1 crítico e 2d6 de Sangue." },
+      { id: "vinculo-sangue", name: "Vínculo de Sangue", elem: "sangue", circle: 4, pe: 10, exec: "Padrão", reach: "Longo", dur: "Cena", res: "Vontade anula", normal: "Transfere metade do dano sofrido pelo conjurador para o alvo vinculado.", discente: "+5 PE: Alcance extremo e afeta até 2 alvos.", verdadeiro: "+10 PE: Todo dano sofrido vai para o alvo se falhar em Vontade." },
+      { id: "convocar-algoz", name: "Convocar o Algoz", elem: "sangue", circle: 4, pe: 10, exec: "Completa", reach: "Médio", dur: "Sustentada", res: "Vontade reduz à metade", normal: "Invoca uma entidade rubra implacável que persegue o alvo marcado e desfere 2 ataques de 4d8+10 de Sangue.", discente: "+5 PE: Realiza 3 ataques e marca até 2 alvos.", verdadeiro: "+10 PE: Dano de Sangue ignora resistência e causa exaustão ao falhar." },
+      { id: "cicatrizacao", name: "Cicatrização Acelerada", elem: "morte", circle: 1, pe: 1, exec: "Padrão", reach: "Toque", dur: "Instantânea", res: "—", normal: "Cura 3d8+3 PV, mas envelhece o alvo em 1d4 anos.", discente: "+2 PE: Cura 5d8+5 PV.", verdadeiro: "+5 PE: Cura 8d8+8 PV e remove condições físicas." },
+      { id: "consumir-manancial", name: "Consumir Manancial", elem: "morte", circle: 2, pe: 3, exec: "Padrão", reach: "Pessoal", dur: "Cena", res: "Fortitude reduz à metade", normal: "Drena energia vital próxima, ganhando +12 PV temporários.", discente: "+3 PE: Ganha +24 PV temporários.", verdadeiro: "+7 PE: Ganha +40 PV temporários e drena alvos adjacentes." },
+      { id: "inexistir", name: "Inexistir", elem: "morte", circle: 4, pe: 10, exec: "Padrão", reach: "Curto", dur: "Instantânea", res: "Fortitude parcial", normal: "Causa 10d8 de dano de Morte; se reduzir o alvo a 0 PV, ele é apagado da linha do tempo.", discente: "+5 PE: Dano sobe para 15d8.", verdadeiro: "+10 PE: Dano sobe para 20d8 e afeta área de 6m." },
+      { id: "perturbacao", name: "Perturbação", elem: "conhecimento", circle: 1, pe: 1, exec: "Padrão", reach: "Curto", dur: "1 rodada", res: "Vontade anula", normal: "Emite um comando mental de uma palavra (Largue, Fuja, Caia).", discente: "+2 PE: Afeta até 3 alvos.", verdadeiro: "+5 PE: Dura cena e impõe comandos complexos." },
+      { id: "contato-paranormal", name: "Contato Paranormal", elem: "conhecimento", circle: 2, pe: 3, exec: "Completa", reach: "Pessoal", dur: "Cena", res: "Vontade reduz à metade", normal: "Recebe +1d20 em testes de Ocultismo e Investigação, perdendo 2d6 de SAN.", discente: "+3 PE: Adiciona +2d20 em testes ligados a enigmas.", verdadeiro: "+7 PE: Permite fazer uma pergunta direta ao Outro Lado." },
+      { id: "alterar-destino", name: "Alterar Destino", elem: "conhecimento", circle: 4, pe: 10, exec: "Reação", reach: "Médio", dur: "Instantânea", res: "—", normal: "Anula um sucesso crítico ou transforma falha em sucesso para um aliado.", discente: "+5 PE: Pode usar até 2 vezes na mesma cena.", verdadeiro: "+10 PE: Redireciona o efeito de um ataque ou ritual para outro alvo." },
+      { id: "eletrecussao", name: "Eletrocussão", elem: "energia", circle: 1, pe: 1, exec: "Padrão", reach: "Curto", dur: "Instantânea", res: "Reflexos reduz à metade", normal: "Causa 3d6 de dano de Energia e pode deixar o alvo vulnerável.", discente: "+2 PE: Causa 5d6 de dano de Energia.", verdadeiro: "+5 PE: Causa 8d6 de dano de Energia em arco." },
+      { id: "deflagracao-energia", name: "Deflagração de Energia", elem: "energia", circle: 4, pe: 10, exec: "Padrão", reach: "Médio", dur: "Instantânea", res: "Reflexos reduz à metade", normal: "Explosão caótica de 12d8 de dano de Energia em raio de 6m.", discente: "+5 PE: Raio de 9m e 15d8 de dano.", verdadeiro: "+10 PE: 20d8 de dano de Energia com surtos aleatórios." },
+      { id: "lamina-do-medo", name: "Lâmina do Medo", elem: "medo", circle: 4, pe: 10, exec: "Padrão", reach: "Toque", dur: "Cena", res: "—", normal: "Manifesta uma lâmina de puro Medo que causa 4d12 de dano mental/paranormal.", discente: "+5 PE: Ataques ignoram resistências comuns.", verdadeiro: "+10 PE: Causa 8d12 de dano e abala a mente do alvo." }
+    ];
+
+    const THREATS_DB = [
+      { id: "anfitriao", name: "O Anfitrião", type: "reliquia", elem: "energia", vd: "380", desc: "Relíquia de Energia volátil e imprevisível, movida pelo caos dos jogos e das decisões." },
+      { id: "diabo", name: "O Diabo", type: "reliquia", elem: "sangue", vd: "380", desc: "Relíquia de Sangue que corrompe desejos extremos, paixões e obsessões humanas." },
+      { id: "deus-morte", name: "Deus da Morte", type: "reliquia", elem: "morte", vd: "380", desc: "Relíquia de Morte ligada ao tempo, às espirais e à inevitabilidade do fim." },
+      { id: "magistrada", name: "A Magistrada", type: "reliquia", elem: "conhecimento", vd: "380", desc: "Relíquia de Conhecimento que enxerga padrões, segredos e o equilíbrio da Realidade." },
+      { id: "nelo", name: "Nelo", type: "npc", elem: "morte", vd: "NEX 55%+", desc: "Ocultista marcado pela ascensão entre Morte e Sangue na trama de A Ascensão." },
+      { id: "aetheris", name: "Aetheris", type: "criatura", elem: "energia", vd: "NEX 55%", desc: "Entidade/ocultista de alta complexidade associada a paradoxos e distorções da Membrana." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "Diante de uma porta trancada no escuro, o que guia sua decisão?", opts: [
+        { t: "Forçar a passagem com impulso e intensidade", e: "sangue" },
+        { t: "Esperar o momento exato e ler o desgaste do tempo", e: "morte" },
+        { t: "Decifrar símbolos, padrões e o porquê daquilo", e: "conhecimento" },
+        { t: "Improvisar algo rápido e imprevisível", e: "energia" }
+      ]},
+      { q: "O que mais pesa quando a Membrana está fina?", opts: [
+        { t: "A dor e a fúria transbordando sem filtro", e: "sangue" },
+        { t: "O ciclo inevitável que não volta atrás", e: "morte" },
+        { t: "A verdade escondida por trás de cada fachada", e: "conhecimento" },
+        { t: "O caos quebrando qualquer rotina", e: "energia" }
+      ]},
+      { q: "Qual postura define você em um confronto tenso?", opts: [
+        { t: "Avançar de frente sem recuar", e: "sangue" },
+        { t: "Drenar, desgastar e ditar o ritmo", e: "morte" },
+        { t: "Calcular cada brecha antes de agir", e: "conhecimento" },
+        { t: "Surpreender com golpes fora do padrão", e: "energia" }
+      ]},
+      { q: "Se pudesse escolher uma marca do Outro Lado, qual seria?", opts: [
+        { t: "Paixão e fúria incansável", e: "sangue" },
+        { t: "Espirais e domínio do tempo", e: "morte" },
+        { t: "Sigilos e saber absoluto", e: "conhecimento" },
+        { t: "Faíscas e pura mudança", e: "energia" }
+      ]},
+      { q: "Qual frase combina mais com o seu limite?", opts: [
+        { t: "Sinto tudo ao extremo ou não sinto nada", e: "sangue" },
+        { t: "Tudo tem seu começo, meio e fim", e: "morte" },
+        { t: "Quem entende o ritual domina o caos", e: "conhecimento" },
+        { t: "Regras existem para serem dobradas", e: "energia" }
+      ]}
+    ];
+
+    const INSANITY_TABLE = {
+      1: "Colapso Total: perde o próximo turno e sofre 2d6 de dano mental.",
+      2: "Paranoia Aguda: não confia em nenhum aliado na cena atual.",
+      3: "Tremor Paralisante: perde a ação de movimento no próximo turno.",
+      4: "Visão Distorcida: -2 em testes de Percepção e Pontaria até o fim da cena.",
+      5: "Choque Nervoso: sofre 1d6 de dano de Sanidade adicional.",
+      6: "Impulso Desmedido: precisa atacar o alvo mais próximo se puder.",
+      7: "Fala Desconexa: não consegue usar perícias baseadas em Presença por 1 rodada.",
+      8: "Desorientação: -5 em testes de Vontade até recuperar o fôlego.",
+      9: "Eco da Membrana: ouve sussurros e sofre -2 em testes de Iniciativa.",
+      10: "Tensão Contida: perde a reação neste turno.",
+      11: "Foco Túnel: avança em direção ao perigo sem usar cobertura.",
+      12: "Mão Trêmula: -2 em testes de ataque/agilidade na próxima rodada.",
+      13: "Instinto de Sobrevivência: ganha +5 em Reflexos, mas -2 em ataque.",
+      14: "Adrenalina Crua: ganha +2 em dano corpo a corpo, mas -2 em Defesa.",
+      15: "Clarão Paranormal: enxerga auras ocultas; -2 em testes sociais.",
+      16: "Resiliência Tensa: recebe RD 5 contra dano mental até o fim do turno.",
+      17: "Fôlego Paranormal: recupera 2 PE no início do próximo turno.",
+      18: "Lucidez Súbita: +5 em testes de Vontade contra o próximo efeito.",
+      19: "Amparo da Cena: aliados ganham +2 em teste de resgate contra você.",
+      20: "Virada da Mente: recupera 1d4 de SAN e encerra o efeito imediato."
+    };
+
+    function defaultState() {
+      return {
+        theme: "sangue",
+        gmMode: false,
+        round: 1,
+        membrane: "Estável",
+        gmNotes: "",
+        activeTab: "agente",
+        activeSubtab: "build",
+        activeAgentId: "ag-1",
+        diceMode: "sum",
+        roomCode: "#OP-7742",
+        mapExpanded: false,
+        mapBgData: "",
+        agents: [
+          {
+            id: "ag-1",
+            name: "Kaelen Vance",
+            classe: "Ocultista",
+            nex: 35,
+            origem: "Cultista Arrependido",
+            trilha: "Graduado",
+            afinidade: "morte",
+            pv: 24,
+            maxPv: 24,
+            pe: 35,
+            maxPe: 35,
+            san: 28,
+            maxSan: 28,
+            insane: false,
+            rescueTurns: 3,
+            lastInsanityText: "",
+            attrs: { for: 1, agi: 2, int: 3, pre: 2, vig: 1 },
+            skills: {
+              Ocultismo: { rank: 2, bonus: 0 },
+              Investigação: { rank: 1, bonus: 0 },
+              Vontade: { rank: 2, bonus: 0 },
+              Percepção: { rank: 1, bonus: 0 },
+              Iniciativa: { rank: 1, bonus: 0 }
+            },
+            inventory: [
+              { id: "it-1", name: "Faca Cerimonial", type: "arma", space: 1, dmg: "1d4", crit: "19/2x" },
+              { id: "it-2", name: "Component. Ritualísticos", type: "geral", space: 1, dmg: "", crit: "" }
+            ],
+            rituals: ["hemofagia", "cicatrizacao", "consumir-manancial", "contato-paranormal"],
+            poderes: "Estudo de rituais ampliado e leitura de sigilos."
+          }
+        ],
+        tokens: [
+          { id: "tk-1", name: "Kaelen", elem: "morte", x: 90, y: 120, hp: 24, maxHp: 24 },
+          { id: "tk-2", name: "Alvo", elem: "sangue", x: 210, y: 180, hp: 40, maxHp: 40 }
+        ],
+        feed: [
+          { text: "Sistema Projeto X inicializado. Membrana em estado Estável.", time: "Agora" }
+        ],
+        quests: [
+          { id: "q-1", text: "Investigar os registros anteriores à abertura do Caixão.", done: false }
+        ],
+        spotifyTracks: [
+          { name: "Investigação Paranormal", url: "https://open.spotify.com/playlist/37i9dQZF1DX4sW7fNSLj7a" },
+          { name: "Combate Tenso", url: "https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP" }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let quizIndex = 0;
+    let quizScores = { sangue: 0, morte: 0, conhecimento: 0, energia: 0 };
+    let mp3Audio = new Audio();
+    let mp3Loop = false;
+    let audioCtx = null;
+    let ambientMasterGain = null;
+    let activeAmbient = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      state.membrane = document.getElementById("gmMembraneSelect").value;
+      state.gmNotes = document.getElementById("gmNotesInput").value;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Storage cheio:", e);
+      }
+    }
+
+    function applyTheme(elem) {
+      const valid = ["sangue", "morte", "conhecimento", "energia", "medo"];
+      const chosen = valid.includes(elem) ? elem : "sangue";
+      state.theme = chosen;
+      document.body.className = `elem-${chosen}`;
+      const labelMap = {
+        sangue: "Sangue",
+        morte: "Morte",
+        conhecimento: "Conhecimento",
+        energia: "Energia",
+        medo: "Medo"
+      };
+      document.getElementById("headerElemBadge").textContent = labelMap[chosen];
+      saveState();
+    }
+
+    function getCurrentAgent() {
+      let ag = state.agents.find(a => a.id === state.activeAgentId);
+      if (!ag) {
+        ag = state.agents[0];
+        state.activeAgentId = ag ? ag.id : null;
+      }
+      return ag;
+    }
+
+    function bindLimiarEvents() {
+      const btnTranscender = document.getElementById("btnTranscender");
+      const btnEntrar = document.getElementById("btnEntrarDireto");
+
+      btnTranscender.addEventListener("click", () => {
+        quizIndex = 0;
+        quizScores = { sangue: 0, morte: 0, conhecimento: 0, energia: 0 };
+        document.getElementById("limiarIntro").classList.add("hidden");
+        const box = document.getElementById("quizContainer");
+        box.classList.remove("hidden");
+        renderQuizStep();
+      });
+
+      btnEntrar.addEventListener("click", () => {
+        enterApp();
+      });
+    }
+
+    function renderQuizStep() {
+      const box = document.getElementById("quizContainer");
+      if (quizIndex >= QUIZ_QUESTIONS.length) {
+        const winner = Object.entries(quizScores).sort((a, b) => b[1] - a[1])[0][0];
+        applyTheme(winner);
+        box.innerHTML = `
+          <div class="badge-tag">Sintonia Revelada</div>
+          <h3 class="card-title" style="font-size: 1.2rem; margin-bottom: 8px;">Afinidade com ${winner.toUpperCase()}</h3>
+          <p class="muted" style="margin-bottom: 14px;">O tema do Projeto X foi sintonizado com o elemento predominante das suas respostas.</p>
+          <button type="button" class="primary" style="width: 100%;" onclick="enterApp()">Acessar Terminal</button>
+        `;
+        return;
+      }
+
+      const item = QUIZ_QUESTIONS[quizIndex];
+      box.innerHTML = `
+        <div class="muted" style="margin-bottom: 6px;">Pergunta ${quizIndex + 1} de ${QUIZ_QUESTIONS.length}</div>
+        <h3 class="card-title" style="margin-bottom: 10px;">${item.q}</h3>
+        ${item.opts.map(o => `<button type="button" class="quiz-option" onclick="answerQuiz('${o.e}')">${o.t}</button>`).join("")}
+      `;
+    }
+
+    function answerQuiz(elem) {
+      quizScores[elem] = (quizScores[elem] || 0) + 1;
+      quizIndex++;
+      renderQuizStep();
+    }
+
+    function enterApp() {
+      document.getElementById("limiarScreen").classList.add("hidden");
+      document.getElementById("appShell").classList.remove("hidden");
+      applyTheme(state.theme);
+      renderAll();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll(".app-tab").forEach(el => el.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      saveState();
+    }
+
+    function switchSubtab(sub) {
+      state.activeSubtab = sub;
+      document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(`subtab-${sub}`).classList.add("active");
+      document.querySelectorAll(".subpanel").forEach(p => p.classList.add("hidden"));
+      document.getElementById(`subpanel-${sub}`).classList.remove("hidden");
+      saveState();
+    }
+
+    function toggleGmMode() {
+      state.gmMode = !state.gmMode;
+      renderGmShield();
+      saveState();
+    }
+
+    function renderGmShield() {
+      const btn = document.getElementById("btnGmMode");
+      const card = document.getElementById("gmShieldCard");
+      btn.classList.toggle("is-gm", state.gmMode);
+      card.classList.toggle("hidden", !state.gmMode);
+      card.classList.toggle("hidden", !state.gmMode);
+      document.getElementById("gmRoundVal").textContent = `Rodada ${state.round}`;
+      document.getElementById("gmMembraneSelect").value = state.membrane || "Estável";
+      document.getElementById("gmNotesInput").value = state.gmNotes || "";
+    }
+
+    function changeRound(delta) {
+      state.round = Math.max(1, (state.round || 1) + delta);
+      renderGmShield();
+      saveState();
+    }
+
+    function renderAgentSelector() {
+      const sel = document.getElementById("agentSelect");
+      sel.innerHTML = state.agents.map(a => `<option value="${a.id}" ${a.id === state.activeAgentId ? "selected" : ""}>${a.name} (NEX ${a.nex}%)</option>`).join("");
+    }
+
+    function selectAgent(id) {
+      state.activeAgentId = id;
+      saveState();
+      renderAgentView();
+    }
+
+    function createNewAgent() {
+      const id = "ag-" + Date.now();
+      const novo = {
+        id,
+        name: "Novo Agente",
+        classe: "Combatente",
+        nex: 15,
+        origem: "Operário",
+        trilha: "Tropa de Choque",
+        afinidade: state.theme,
+        pv: 24,
+        maxPv: 24,
+        pe: 15,
+        maxPe: 15,
+        san: 20,
+        maxSan: 20,
+        insane: false,
+        rescueTurns: 3,
+        lastInsanityText: "",
+        attrs: { for: 2, agi: 2, int: 1, pre: 1, vig: 2 },
+        skills: { Luta: { rank: 1, bonus: 0 }, Fortitude: { rank: 1, bonus: 0 } },
+        inventory: [{ id: "it-" + Date.now(), name: "Bastão / Soqueira", type: "arma", space: 1, dmg: "1d6", crit: "20/2x" }],
+        rituals: ["hemofagia"],
+        poderes: ""
+      };
+      state.agents.push(novo);
+      state.activeAgentId = id;
+      saveState();
+      renderAgentView();
+    }
+
+    function deleteCurrentAgent() {
+      if (state.agents.length <= 1) {
+        pushFeed("Mantenha ao menos um agente na mesa.");
+        return;
+      }
+      state.agents = state.agents.filter(a => a.id !== state.activeAgentId);
+      state.activeAgentId = state.agents[0].id;
+      saveState();
+      renderAgentView();
+    }
+
+    function updateAgentField(field, val) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag[field] = val;
+      saveState();
+      renderAgentSelector();
+      renderVitals();
+    }
+
+    function updateMaxVital(key, val) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const num = Math.max(0, Number(val) || 0);
+      if (key === "pv") {
+        ag.maxPv = Math.max(1, num);
+        ag.pv = Math.min(ag.pv, ag.maxPv);
+      } else if (key === "pe") {
+        ag.maxPe = num;
+        ag.pe = Math.min(ag.pe, ag.maxPe);
+      } else if (key === "san") {
+        ag.maxSan = num;
+        ag.san = Math.min(ag.san, ag.maxSan);
+      }
+      saveState();
+      renderVitals();
+    }
+
+    function modVital(key, delta, setFull = false) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      if (key === "pv") {
+        ag.pv = setFull ? ag.maxPv : Math.max(0, Math.min(ag.maxPv, ag.pv + delta));
+      } else if (key === "pe") {
+        ag.pe = setFull ? ag.maxPe : Math.max(0, Math.min(ag.maxPe, ag.pe + delta));
+      } else if (key === "san") {
+        ag.san = setFull ? ag.maxSan : Math.max(0, Math.min(ag.maxSan, ag.san + delta));
+        if (ag.san === 0 && !ag.insane) {
+          ag.insane = true;
+          ag.rescueTurns = 3;
+          pushFeed(`⚠️ ${ag.name} zerou a SANIDADE e entrou em estado ENLOUQUECENDO!`);
+        }
+      }
+      saveState();
+      renderVitals();
+    }
+
+    function toggleInsanityModal(forceOpen = false) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      if (forceOpen) {
+        ag.insane = true;
+        if (!ag.rescueTurns) ag.rescueTurns = 3;
+        saveState();
+      }
+      renderVitals();
+    }
+
+    function changeRescueTurns(delta) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.rescueTurns = Math.max(0, (ag.rescueTurns || 3) + delta);
+      saveState();
+      renderVitals();
+    }
+
+    function rollInsanityTable() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const roll = Math.floor(Math.random() * 20) + 1;
+      const effect = INSANITY_TABLE[roll];
+      ag.lastInsanityText = `1d20 = ${roll} — ${effect}`;
+      pushFeed(`🧠 Insanidade (${ag.name}): ${ag.lastInsanityText}`);
+      saveState();
+      renderVitals();
+    }
+
+    function recoverFromInsanity() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.insane = false;
+      if (ag.san === 0) ag.san = 1;
+      pushFeed(`✨ ${ag.name} saiu do estado Enlouquecendo.`);
+      saveState();
+      renderVitals();
+    }
+
+    function renderVitals() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+
+      document.getElementById("pvText").textContent = `${ag.pv} / ${ag.maxPv}`;
+      document.getElementById("peText").textContent = `${ag.pe} / ${ag.maxPe}`;
+      document.getElementById("sanText").textContent = `${ag.san} / ${ag.maxSan}`;
+
+      document.getElementById("pvBar").style.width = `${Math.min(100, (ag.pv / Math.max(1, ag.maxPv)) * 100)}%`;
+      document.getElementById("peBar").style.width = `${Math.min(100, (ag.pe / Math.max(1, ag.maxPe)) * 100)}%`;
+      document.getElementById("sanBar").style.width = `${Math.min(100, (ag.san / Math.max(1, ag.maxSan)) * 100)}%`;
+
+      const def = 10 + (ag.attrs.agi || 0);
+      document.getElementById("defVal").textContent = def;
+      document.getElementById("esqVal").textContent = def + 2;
+      document.getElementById("bloqVal").textContent = Math.max(0, (ag.attrs.vig || 0) * 2);
+
+      const insPanel = document.getElementById("insanityPanel");
+      insPanel.classList.toggle("hidden", !ag.insane);
+      document.getElementById("rescueTurnsVal").textContent = ag.rescueTurns ?? 3;
+      const resBox = document.getElementById("insanityResultBox");
+      if (ag.lastInsanityText) {
+        resBox.classList.remove("hidden");
+        resBox.textContent = ag.lastInsanityText;
+      } else {
+        resBox.classList.add("hidden");
+      }
+    }
+
+    function renderBuild() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      document.getElementById("agName").value = ag.name;
+      document.getElementById("agClass").value = ag.classe;
+      document.getElementById("agNex").value = ag.nex;
+      document.getElementById("agOrigin").value = ag.origem;
+      document.getElementById("agPath").value = ag.trilha;
+      document.getElementById("agMaxPv").value = ag.maxPv;
+      document.getElementById("agMaxPe").value = ag.maxPe;
+      document.getElementById("agMaxSan").value = ag.maxSan;
+      document.getElementById("agAffinity").value = ag.afinidade || "sangue";
+      document.getElementById("agPowers").value = ag.poderes || "";
+
+      const labels = { for: "FOR", agi: "AGI", int: "INT", pre: "PRE", vig: "VIG" };
+      const grid = document.getElementById("attrsGrid");
+      grid.innerHTML = Object.keys(labels).map(k => {
+        const v = ag.attrs[k] ?? 1;
+        return `
+          <div class="attr-card">
+            <div class="attr-label">${labels[k]}</div>
+            <div class="attr-val">${v}</div>
+            <div class="row" style="justify-content: center; gap: 4px;">
+              <button type="button" class="step-btn" onclick="changeAttr('${k}', -1)">-</button>
+              <button type="button" class="step-btn" onclick="changeAttr('${k}', 1)">+</button>
+              <button type="button" class="step-btn" onclick="rollAttr('${k}')">🎲</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeAttr(k, delta) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.attrs[k] = Math.max(0, Math.min(6, (ag.attrs[k] ?? 1) + delta));
+      saveState();
+      renderBuild();
+      renderVitals();
+      renderSkills();
+      renderInventory();
+    }
+
+    function rollAttr(k) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const val = ag.attrs[k] ?? 1;
+      const rolled = rollPoolD20(val);
+      pushFeed(`🎲 ${ag.name} — Atributo ${k.toUpperCase()} (${val}d20): [${rolled.rolls.join(", ")}] → Resultado ${rolled.result}`);
+    }
+
+    function rollPoolD20(attrVal) {
+      if (attrVal <= 0) {
+        const d1 = Math.floor(Math.random() * 20) + 1;
+        const d2 = Math.floor(Math.random() * 20) + 1;
+        return { rolls: [d1, d2], result: Math.min(d1, d2) };
+      }
+      const rolls = Array.from({ length: attrVal }, () => Math.floor(Math.random() * 20) + 1);
+      return { rolls, result: Math.max(...rolls) };
+    }
+
+    function renderSkills() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const q = (document.getElementById("skillSearch").value || "").toLowerCase().trim();
+      const filter = document.getElementById("skillFilter").value;
+      const list = document.getElementById("skillsList");
+      const rankNames = ["Destreinado (+0)", "Treinado (+5)", "Veterano (+10)", "Expert (+15)"];
+      const rankBonus = [0, 5, 10, 15];
+
+      const filtered = SKILLS_LIST.filter(s => {
+        const st = ag.skills[s.name] || { rank: 0, bonus: 0 };
+        if (filter === "trained" && st.rank === 0) return false;
+        if (q && !s.name.toLowerCase().includes(q) && !s.attr.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.innerHTML = filtered.map(s => {
+        const st = ag.skills[s.name] || { rank: 0, bonus: 0 };
+        const totalBonus = (rankBonus[st.rank] || 0) + (Number(st.bonus) || 0);
+        return `
+          <div class="skill-item">
+            <div class="skill-main">
+              <div class="skill-name">${s.name} <span class="muted">(${s.attr.toUpperCase()})</span></div>
+              <div class="muted">Bônus final: ${totalBonus >= 0 ? "+" + totalBonus : totalBonus}</div>
+            </div>
+            <div class="skill-controls">
+              <select class="skill-select" onchange="setSkillRank('${s.name}', Number(this.value))">
+                ${rankNames.map((rn, idx) => `<option value="${idx}" ${st.rank === idx ? "selected" : ""}>${rn}</option>`).join("")}
+              </select>
+              <input class="skill-bonus-input" type="number" value="${st.bonus || 0}" title="Bônus extra" onchange="setSkillBonus('${s.name}', Number(this.value) || 0)" />
+              <button type="button" class="step-btn" onclick="rollSkill('${s.name}', '${s.attr}', ${totalBonus})">🎲</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setSkillRank(name, rank) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.skills[name] = ag.skills[name] || { rank: 0, bonus: 0 };
+      ag.skills[name].rank = rank;
+      saveState();
+      renderSkills();
+    }
+
+    function setSkillBonus(name, bonus) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.skills[name] = ag.skills[name] || { rank: 0, bonus: 0 };
+      ag.skills[name].bonus = bonus;
+      saveState();
+      renderSkills();
+    }
+
+    function rollSkill(name, attr, bonus) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const attrVal = ag.attrs[attr] ?? 1;
+      const rolled = rollPoolD20(attrVal);
+      const total = rolled.result + bonus;
+      const bStr = bonus >= 0 ? `+${bonus}` : `${bonus}`;
+      pushFeed(`🎯 ${ag.name} — ${name} (${attrVal}d20 ${bStr}): [${rolled.rolls.join(", ")}] → <strong>${total}</strong>`);
+    }
+
+    function renderInventory() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const maxLoad = Math.max(2, (ag.attrs.for || 1) * 5);
+      const usedLoad = (ag.inventory || []).reduce((acc, it) => acc + (Number(it.space) || 0), 0);
+      const badge = document.getElementById("loadCounter");
+      badge.textContent = `Carga: ${usedLoad} / ${maxLoad}`;
+      badge.style.color = usedLoad > maxLoad ? "#fda4af" : "";
+
+      const list = document.getElementById("inventoryList");
+      if (!ag.inventory || ag.inventory.length === 0) {
+        list.innerHTML = `<p class="muted">Nenhum item na mochila.</p>`;
+        return;
+      }
+
+      list.innerHTML = ag.inventory.map(it => {
+        const isWeapon = it.type === "arma" && it.dmg;
+        return `
+          <div class="list-card">
+            <div class="card-header" style="margin-bottom: 4px;">
+              <strong>${it.name}</strong>
+              <button type="button" class="step-btn" onclick="removeInventoryItem('${it.id}')">✕</button>
+            </div>
+            <div>
+              <span class="pill">${it.type}</span>
+              <span class="pill">Espaço: ${it.space || 0}</span>
+              ${it.dmg ? `<span class="pill">Dano: ${it.dmg}</span>` : ""}
+              ${it.crit ? `<span class="pill">Crítico: ${it.crit}</span>` : ""}
+            </div>
+            ${isWeapon ? `
+              <div class="row" style="margin-top: 8px;">
+                <button type="button" class="step-btn" onclick="rollWeaponAttack('${it.name}', '${it.crit || "20/2x"}')">⚔️ Atacar</button>
+                <button type="button" class="step-btn" onclick="rollWeaponDamage('${it.name}', '${it.dmg}', false)">💥 Dano</button>
+                <button type="button" class="step-btn" onclick="rollWeaponDamage('${it.name}', '${it.dmg}', true)">🔥 Crítico</button>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addInventoryItem() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const name = document.getElementById("itemNameInput").value.trim();
+      if (!name) return;
+      const type = document.getElementById("itemTypeInput").value;
+      const space = Number(document.getElementById("itemSpaceInput").value) || 0;
+      const dmg = document.getElementById("itemDmgInput").value.trim();
+      const crit = document.getElementById("itemCritInput").value.trim();
+
+      ag.inventory.push({ id: "it-" + Date.now(), name, type, space, dmg, crit });
+      document.getElementById("itemNameInput").value = "";
+      document.getElementById("itemDmgInput").value = "";
+      saveState();
+      renderInventory();
+    }
+
+    function removeInventoryItem(id) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.inventory = ag.inventory.filter(i => i.id !== id);
+      saveState();
+      renderInventory();
+    }
+
+    function rollWeaponAttack(name, crit) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const d20 = Math.floor(Math.random() * 20) + 1;
+      pushFeed(`⚔️ ${ag.name} ataca com ${name}: 1d20 = <strong>${d20}</strong> (Crítico: ${crit})`);
+    }
+
+    function parseAndRollDiceExpr(expr) {
+      const match = expr.trim().match(/^(\d+)d(\d+)([+-]\d+)?$/i);
+      if (!match) return { total: 0, detail: expr };
+      const qty = Math.min(30, Math.max(1, Number(match[1])));
+      const sides = Math.max(2, Number(match[2]));
+      const mod = Number(match[3] || 0);
+      const rolls = Array.from({ length: qty }, () => Math.floor(Math.random() * sides) + 1);
+      const sum = rolls.reduce((a, b) => a + b, 0) + mod;
+      return { total: sum, detail: `[${rolls.join("+")}]${mod ? (mod > 0 ? "+" + mod : mod) : ""}` };
+    }
+
+    function rollWeaponDamage(name, dmgExpr, isCrit) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const res = parseAndRollDiceExpr(dmgExpr);
+      const mult = isCrit ? 2 : 1;
+      const finalDmg = res.total * mult;
+      pushFeed(`${isCrit ? "🔥 CRÍTICO" : "💥 Dano"} — ${ag.name} (${name}): ${res.detail}${isCrit ? " ×2" : ""} = <strong>${finalDmg}</strong>`);
+    }
+
+    function renderAgentRituals() {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      const box = document.getElementById("agentRitualsList");
+      const learned = RITUALS_DB.filter(r => (ag.rituals || []).includes(r.id));
+
+      if (learned.length === 0) {
+        box.innerHTML = `<p class="muted">Nenhum ritual aprendido ainda. Vá na aba <strong>Grimório</strong> para aprender rituais.</p>`;
+        return;
+      }
+
+      box.innerHTML = learned.map(r => `
+        <div class="list-card">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <strong>${r.name}</strong>
+            <span class="pill">${r.circle}º Círculo • ${r.elem.toUpperCase()}</span>
+          </div>
+          <div style="margin-bottom: 6px;">
+            <span class="pill">Custo: ${r.pe} PE</span>
+            <span class="pill">Exec: ${r.exec}</span>
+            <span class="pill">Alcance: ${r.reach}</span>
+            <span class="pill">Duração: ${r.dur}</span>
+          </div>
+          <div class="muted" style="margin-bottom: 8px;">Resistência: ${r.res}</div>
+          <div class="muted" style="margin-bottom: 8px;">
+            <div><strong>Normal:</strong> ${r.normal}</div>
+            <div><strong>Discente:</strong> ${r.discente}</div>
+            <div><strong>Verdadeiro:</strong> ${r.verdadeiro}</div>
+          </div>
+          <div class="row">
+            <button type="button" class="step-btn" onclick="castRitual('${r.id}', 0)">Conjurar (${r.pe} PE)</button>
+            <button type="button" class="step-btn" onclick="castRitual('${r.id}', 2)">Discente (+${r.pe + 2} PE)</button>
+            <button type="button" class="step-btn" onclick="castRitual('${r.id}', 5)">Verdadeiro (+${r.pe + 5} PE)</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function castRitual(ritualId, extraCost) {
+      const ag = getCurrentAgent();
+      const r = RITUALS_DB.find(x => x.id === ritualId);
+      if (!ag || !r) return;
+      const cost = r.pe + extraCost;
+      if (ag.pe < cost) {
+        pushFeed(`❌ ${ag.name} não tem PE suficiente para conjurar ${r.name} (${cost} PE necessários).`);
+        return;
+      }
+      ag.pe -= cost;
+      const modeLabel = extraCost === 0 ? "Normal" : extraCost === 2 ? "Discente" : "Verdadeiro";
+      saveState();
+      renderVitals();
+      pushFeed(`🔮 ${ag.name} conjurou <strong>${r.name}</strong> (${modeLabel}) gastando ${cost} PE.`);
+    }
+
+    function renderGrimoire() {
+      const ag = getCurrentAgent();
+      const circleFilter = document.getElementById("ritualCircleFilter").value;
+      const q = (document.getElementById("ritualSearchInput").value || "").toLowerCase().trim();
+      const list = document.getElementById("grimoireList");
+
+      const items = RITUALS_DB.filter(r => {
+        if (circleFilter !== "all" && String(r.circle) !== circleFilter) return false;
+        if (q && !r.name.toLowerCase().includes(q) && !r.elem.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      list.innerHTML = items.map(r => {
+        const hasIt = ag && (ag.rituals || []).includes(r.id);
+        return `
+          <div class="list-card">
+            <div class="card-header" style="margin-bottom: 4px;">
+              <strong>${r.name}</strong>
+              <button type="button" class="step-btn ${hasIt ? "active-pill" : ""}" onclick="toggleLearnRitual('${r.id}')">
+                ${hasIt ? "✓ Aprendido" : "+ Aprender"}
+              </button>
+            </div>
+            <div style="margin-bottom: 6px;">
+              <span class="pill">${r.circle}º Círculo</span>
+              <span class="pill">${r.elem.toUpperCase()}</span>
+              <span class="pill">${r.pe} PE</span>
+              <span class="pill">${r.exec}</span>
+            </div>
+            <p class="muted" style="margin: 0;">${r.normal}</p>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function toggleLearnRitual(id) {
+      const ag = getCurrentAgent();
+      if (!ag) return;
+      ag.rituals = ag.rituals || [];
+      if (ag.rituals.includes(id)) {
+        ag.rituals = ag.rituals.filter(x => x !== id);
+      } else {
+        ag.rituals.push(id);
+      }
+      saveState();
+      renderGrimoire();
+      renderAgentRituals();
+    }
+
+    function renderMap() {
+      const stage = document.getElementById("mapStage");
+      stage.classList.toggle("expanded", !!state.mapExpanded);
+      const bgImg = document.getElementById("mapBgImg");
+      if (state.mapBgData) {
+          if (state.mapBgData) {
+        bgImg.src = state.mapBgData;
+        bgImg.classList.remove("hidden");
+      } else {
+        bgImg.classList.add("hidden");
+      }
+
+      stage.querySelectorAll(".token").forEach(el => el.remove());
+
+      (state.tokens || []).forEach(tk => {
+        const el = document.createElement("div");
+        el.className = "token";
+        el.style.left = `${tk.x}px`;
+        el.style.top = `${tk.y}px`;
+        const hpPct = Math.max(0, Math.min(100, ((tk.hp || 10) / Math.max(1, tk.maxHp || 10)) * 100));
+        const sigil = (tk.name || "TK").slice(0, 2).toUpperCase();
+        el.innerHTML = `
+          <span>${sigil}</span>
+          <div class="token-hp-bar"><div class="token-hp-fill" style="width:${hpPct}%"></div></div>
+          <span class="token-label">${tk.name}</span>
+        `;
+        attachTokenDrag(el, tk);
+        stage.appendChild(el);
+      });
+    }
+
+    function attachTokenDrag(el, tk) {
+      let dragging = false;
+
+      const onStart = (ev) => {
+        ev.preventDefault();
+        dragging = true;
+      };
+
+      const onMove = (ev) => {
+        if (!dragging) return;
+        const rect = document.getElementById("mapStage").getBoundingClientRect();
+        const pt = ev.touches ? ev.touches[0] : ev;
+        const x = Math.max(24, Math.min(rect.width - 24, pt.clientX - rect.left));
+        const y = Math.max(24, Math.min(rect.height - 24, pt.clientY - rect.top));
+        tk.x = Math.round(x);
+        tk.y = Math.round(y);
+        el.style.left = `${tk.x}px`;
+        el.style.top = `${tk.y}px`;
+      };
+
+      const onEnd = () => {
+        if (!dragging) return;
+        dragging = false;
+        saveState();
+      };
+
+      el.addEventListener("pointerdown", onStart);
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onEnd);
+    }
+
+    function addMapToken() {
+      const name = document.getElementById("tokenNameInput").value.trim() || "Token";
+      const elem = document.getElementById("tokenElemInput").value;
+      state.tokens.push({ id: "tk-" + Date.now(), name, elem, x: 120, y: 120, hp: 20, maxHp: 20 });
+      document.getElementById("tokenNameInput").value = "";
+      saveState();
+      renderMap();
+    }
+
+    function toggleMapSize() {
+      state.mapExpanded = !state.mapExpanded;
+      saveState();
+      renderMap();
+    }
+
+    function handleMapUpload(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.mapBgData = reader.result;
+        saveState();
+        renderMap();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearMapBg() {
+      state.mapBgData = "";
+      saveState();
+      renderMap();
+    }
+
+    function setDiceMode(mode) {
+      state.diceMode = mode;
+      document.getElementById("modeSumBtn").classList.toggle("active-pill", mode === "sum");
+      document.getElementById("modeBestBtn").classList.toggle("active-pill", mode === "best");
+      document.getElementById("modeWorstBtn").classList.toggle("active-pill", mode === "worst");
+      saveState();
+    }
+
+    function rollCustomDice() {
+      const qty = Math.min(30, Math.max(1, Number(document.getElementById("diceQty").value) || 1));
+      const sides = Number(document.getElementById("diceSides").value) || 20;
+      const mod = Number(document.getElementById("diceMod").value) || 0;
+      const rolls = Array.from({ length: qty }, () => Math.floor(Math.random() * sides) + 1);
+
+      let base = 0;
+      if (state.diceMode === "best") base = Math.max(...rolls);
+      else if (state.diceMode === "worst") base = Math.min(...rolls);
+      else base = rolls.reduce((a, b) => a + b, 0);
+
+      const total = base + mod;
+      const modStr = mod === 0 ? "" : (mod > 0 ? ` + ${mod}` : ` - ${Math.abs(mod)}`);
+      pushFeed(`🎲 ${qty}d${sides} (${state.diceMode}) [${rolls.join(", ")}]${modStr} = <strong>${total}</strong>`);
+    }
+
+    function pushFeed(htmlText) {
+      state.feed.unshift({ text: htmlText, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+      state.feed = state.feed.slice(0, 40);
+      saveState();
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("rollFeed");
+      box.innerHTML = (state.feed || []).map(f => `
+        <div class="feed-entry">
+          <div>${f.text}</div>
+          <div class="muted" style="font-size: 0.7rem; margin-top: 2px;">${f.time}</div>
+        </div>
+      `).join("");
+    }
+
+    function addQuest() {
+      const inp = document.getElementById("questInput");
+      const text = inp.value.trim();
+      if (!text) return;
+      state.quests.unshift({ id: "q-" + Date.now(), text, done: false });
+      inp.value = "";
+      saveState();
+      renderQuests();
+    }
+
+    function toggleQuest(id) {
+      const q = state.quests.find(x => x.id === id);
+      if (q) q.done = !q.done;
+      saveState();
+      renderQuests();
+    }
+
+    function renderQuests() {
+      const list = document.getElementById("questsList");
+      list.innerHTML = (state.quests || []).map(q => `
+        <div class="skill-item" onclick="toggleQuest('${q.id}')" style="cursor: pointer;">
+          <span style="text-decoration: ${q.done ? "line-through" : "none"}; opacity: ${q.done ? 0.6 : 1};">${q.done ? "☑" : "☐"} ${q.text}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderThreats() {
+      const filter = document.getElementById("threatFilter").value;
+      const list = document.getElementById("threatsList");
+      const items = THREATS_DB.filter(t => filter === "all" || t.type === filter);
+      list.innerHTML = items.map(t => `
+        <div class="list-card">
+          <div class="card-header" style="margin-bottom: 4px;">
+            <strong>${t.name}</strong>
+            <span class="pill">${t.elem.toUpperCase()} • VD ${t.vd}</span>
+          </div>
+          <p class="muted" style="margin: 0;">${t.desc}</p>
+        </div>
+      `).join("");
+    }
+
+    function openAudioModal() {
+      document.getElementById("audioModal").classList.remove("hidden");
+      renderSpotifyList();
+    }
+
+    function closeAudioModal() {
+      document.getElementById("audioModal").classList.add("hidden");
+    }
+
+    function switchAudioTab(tab) {
+      ["spotify", "mp3", "ambient"].forEach(t => {
+        document.getElementById(`audioPanel${t[0].toUpperCase() + t.slice(1)}`).classList.toggle("hidden", t !== tab);
+      });
+      document.getElementById("audTabSpotify").classList.toggle("active-pill", tab === "spotify");
+      document.getElementById("audTabMp3").classList.toggle("active-pill", tab === "mp3");
+      document.getElementById("audTabAmbient").classList.toggle("active-pill", tab === "ambient");
+    }
+
+    function toSpotifyEmbedUrl(url) {
+      const match = url.match(/open\.spotify\.com\/(playlist|album|track)\/([a-zA-Z0-9]+)/);
+      if (!match) return "";
+      return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator`;
+    }
+
+    function saveSpotifyTrack() {
+      const name = document.getElementById("spotifyNameInput").value.trim() || "Trilha Spotify";
+      const url = document.getElementById("spotifyUrlInput").value.trim();
+      if (!url) return;
+      state.spotifyTracks.unshift({ name, url });
+      document.getElementById("spotifyNameInput").value = "";
+      document.getElementById("spotifyUrlInput").value = "";
+      saveState();
+      renderSpotifyList();
+      loadSpotifyEmbed(url);
+    }
+
+    function loadSpotifyEmbed(url) {
+      const embed = toSpotifyEmbedUrl(url);
+      const wrap = document.getElementById("spotifyEmbedWrap");
+      const iframe = document.getElementById("spotifyIframe");
+      if (embed) {
+        iframe.src = embed;
+        wrap.classList.remove("hidden");
+      } else {
+        wrap.classList.add("hidden");
+      }
+    }
+
+    function renderSpotifyList() {
+      const list = document.getElementById("spotifyTracksList");
+      list.innerHTML = (state.spotifyTracks || []).map(tr => `
+        <div class="skill-item">
+          <div class="skill-main">
+            <div class="skill-name">${tr.name}</div>
+          </div>
+          <div class="row">
+            <button type="button" class="step-btn" onclick="loadSpotifyEmbed('${tr.url}')">▶ Player</button>
+            <a href="${tr.url}" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+              <button type="button" class="step-btn">↗ App</button>
+            </a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function handleMp3Select(input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      mp3Audio.src = URL.createObjectURL(file);
+      document.getElementById("mp3Title").textContent = file.name;
+      mp3Audio.play().catch(() => {});
+    }
+
+    function togglePlayMp3() {
+      if (!mp3Audio.src) return;
+      if (mp3Audio.paused) mp3Audio.play().catch(() => {});
+      else mp3Audio.pause();
+    }
+
+    function seekMp3(val) {
+      if (!mp3Audio.duration) return;
+      mp3Audio.currentTime = (Number(val) / 100) * mp3Audio.duration;
+    }
+
+    function nudgeMp3(delta) {
+      if (!mp3Audio.src) return;
+      mp3Audio.currentTime = Math.max(0, Math.min(mp3Audio.duration || 0, mp3Audio.currentTime + delta));
+    }
+
+    function toggleMp3Loop() {
+      mp3Loop = !mp3Loop;
+      mp3Audio.loop = mp3Loop;
+      document.getElementById("mp3LoopBtn").textContent = `🔁 Loop: ${mp3Loop ? "On" : "Off"}`;
+    }
+
+    function setMp3Volume(v) {
+      mp3Audio.volume = Number(v);
+    }
+
+    mp3Audio.addEventListener("timeupdate", () => {
+      if (!mp3Audio.duration) return;
+      document.getElementById("mp3Seek").value = (mp3Audio.currentTime / mp3Audio.duration) * 100;
+      document.getElementById("mp3CurTime").textContent = formatTime(mp3Audio.currentTime);
+      document.getElementById("mp3DurTime").textContent = formatTime(mp3Audio.duration);
+    });
+
+    function ensureAmbientCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new Ctx();
+        ambientMasterGain = audioCtx.createGain();
+        ambientMasterGain.gain.value = 0.14;
+        ambientMasterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function stopAmbient() {
+      activeAmbient = null;
+      ["drone", "rain", "pulse", "static"].forEach(k => {
+        const b = document.getElementById(`amb-${k}`);
+        if (b) b.classList.remove("active-pill");
+      });
+      if (ambientMasterGain && audioCtx) {
+        ambientMasterGain.disconnect();
+        ambientMasterGain = audioCtx.createGain();
+        ambientMasterGain.gain.value = 0.14;
+        ambientMasterGain.connect(audioCtx.destination);
+      }
+    }
+
+    function toggleAmbient(type) {
+      ensureAmbientCtx();
+      if (activeAmbient === type) {
+        stopAmbient();
+        return;
+      }
+      stopAmbient();
+      activeAmbient = type;
+      document.getElementById(`amb-${type}`).classList.add("active-pill");
+
+      if (type === "drone") {
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        osc1.type = "sawtooth";
+        osc2.type = "sine";
+        osc1.frequency.value = 55;
+        osc2.frequency.value = 82.4;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.value = 180;
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(ambientMasterGain);
+        osc1.start();
+        osc2.start();
+      } else {
+        const bufferSize = audioCtx.sampleRate * 2;
+        const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+        const noise = audioCtx.createBufferSource();
+        noise.buffer = buffer;
+        noise.loop = true;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = type === "rain" ? "bandpass" : "highpass";
+        filter.frequency.value = type === "rain" ? 700 : 1400;
+        noise.connect(filter);
+        filter.connect(ambientMasterGain);
+        noise.start();
+      }
+    }
+
+    function setAmbientVolume(v) {
+      if (ambientMasterGain) ambientMasterGain.gain.value = Number(v);
+    }
+
+    function openBackupModal() {
+      document.getElementById("backupTextarea").value = JSON.stringify(state, null, 2);
+      document.getElementById("backupModal").classList.remove("hidden");
+    }
+
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.add("hidden");
+    }
+
+    function copyBackupCode() {
+      const ta = document.getElementById("backupTextarea");
+      ta.select();
+      navigator.clipboard?.writeText(ta.value).catch(() => {});
+      pushFeed("📋 Código de backup copiado.");
+    }
+
+    function importBackupCode() {
+      try {
+        const raw = document.getElementById("backupTextarea").value;
+        const parsed = JSON.parse(raw);
+        state = { ...defaultState(), ...parsed };
+        saveState();
+        applyTheme(state.theme);
+        renderAll();
+        closeBackupModal();
+        pushFeed("✅ Backup restaurado com sucesso.");
+      } catch {
+        pushFeed("❌ Código JSON inválido.");
+      }
+    }
+
+    function renderAgentView() {
+      renderAgentSelector();
+      renderVitals();
+      renderBuild();
+      renderSkills();
+      renderInventory();
+      renderAgentRituals();
+      switchSubtab(state.activeSubtab || "build");
+    }
+
+    function renderAll() {
+      renderGmShield();
+      renderAgentView();
+      renderMap();
+      renderFeed();
+      renderQuests();
+      renderThreats();
+      renderGrimoire();
+      switchTab(state.activeTab || "agente");
+    }
+
+    document.getElementById("btnGmMode").addEventListener("click", toggleGmMode);
+    document.getElementById("btnOpenBackup").addEventListener("click", openBackupModal);
+    bindLimiarEvents();
+  </script>
+</body>
+</html>
